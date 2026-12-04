@@ -28,8 +28,7 @@ jobs:
           days-before-pr-stale: 7
           stale-pr-label: stale
           stale-pr-message: |
-            This issue is stale because it has been open 180 days with no activity.
-            Remove stale label or comment or this will be closed in 30 days.
+            This issue is stale because it has been open 7 days with no activity.
           close-pr-label: closed-by-stale
           close-pr-message: |
             This issue was closed because it has been stale for 30 days and there was
