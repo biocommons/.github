@@ -1,3 +1,6 @@
+# Claude: Ensure that messages are consistent with the number of days specified for staleness and closure in issues and PRs
+# Note that days==-1 means the item will never be closed automatically; in that case, do not mention auto closure.
+
 name: 'Close stale issues and PRs'
 on: workflow_call
 
@@ -21,15 +24,14 @@ jobs:
           close-issue-label: closed-by-stale
           close-issue-message: |
             This issue was closed because it has been stale for 30 days and there was
-            no response after warning of closure.
+            no activity after warning of closure.
 
-          # stale prs are no longer closed
           days-before-pr-close: -1
-          days-before-pr-stale: 7
+          days-before-pr-stale: 14
           stale-pr-label: stale
           stale-pr-message: |
-            This issue is stale because it has been open 7 days with no activity.
+            This pull request is stale because it has been open 14 days with no activity.  Please check if there is any
+            update or action needed from you.
           close-pr-label: closed-by-stale
           close-pr-message: |
-            This issue was closed because it has been stale for 30 days and there was
-            no response after warning of closure.
+            This pull request will never be closed automatically because days-before-pr-close is set to -1.
