@@ -17,7 +17,7 @@ The contents of this repo are used in various ways by GitHub. Here's a summary:
 
 - `profile/README.md` is our organizational README at https://github.com/biocommons/
 
-- workflow-templates are *templates* available for manual selective incorporation into other repos.
+- `workflow-templates/` holds the canonical caller for each workflow. Repos copy the ones that apply (they also appear under Actions → New workflow). Change callers here first, then copy them out.
 
 ---
 
@@ -32,11 +32,14 @@ The contents of this repo are used in various ways by GitHub. Here's a summary:
     └── README.md
     workflow-templates/
     ├── biocommons.svg
+    ├── labels.properties.json
     ├── labels.yml
-    ├── python-package.yml
+    ├── python-ci-cd.properties.json
+    ├── python-ci-cd.yml
     ├── stale.properties.json
-    ├── stale.svg
-    └── stale.yml
+    ├── stale.yml
+    ├── stats-dispatch.properties.json
+    └── stats-dispatch.yml
     .github/
     ├── CODEOWNERS
     ├── ISSUE_TEMPLATE

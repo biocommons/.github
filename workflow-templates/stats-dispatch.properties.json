@@ -1,0 +1,5 @@
+{
+    "name": "biocommons stats refresh dispatch",
+    "description": "Triggers a biocommons/github-stats refresh on issue activity and pushes to main",
+    "iconName": "biocommons"
+}
