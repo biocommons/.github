@@ -17,21 +17,21 @@ jobs:
 
           days-before-issue-close: 30
           days-before-issue-stale: 90
-          stale-issue-label: stale
+          stale-issue-label: meta:stale
           stale-issue-message: |
             This issue is stale because it has been open 90 days with no activity.
             Remove stale label or comment or this will be closed in 30 days.
-          close-issue-label: closed-by-stale
+          close-issue-label: meta:stale-closed
           close-issue-message: |
             This issue was closed because it has been stale for 30 days and there was
             no activity after warning of closure.
 
           days-before-pr-close: -1
           days-before-pr-stale: 14
-          stale-pr-label: stale
+          stale-pr-label: meta:stale
           stale-pr-message: |
             This pull request is stale because it has been open 14 days with no activity.  Please check if there is any
             update or action needed from you.
-          close-pr-label: closed-by-stale
+          close-pr-label: meta:stale-closed
           close-pr-message: |
             This pull request will never be closed automatically because days-before-pr-close is set to -1.
