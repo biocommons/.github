@@ -7,9 +7,9 @@ The contents of this repo are used in various ways by GitHub. Here's a summary:
 - `.github/ISSUE_TEMPLATE` are used by all organization repos directly.  Changes to these templates will be available to other organizations repos. NOTE: If repos have their own `.github/ISSUE_TEMPLATE` directory, these templates will not be available (so don't do that).
 
 - `.github/workflows/` contains two kinds of workflows:
-  - `reusable-*.yml` are reusable workflows (`on: workflow_call`) that other biocommons repos call, e.g. `uses: biocommons/.github/.github/workflows/reusable-stale.yml@3`. Pin a major-version tag (`@3`), not `@main`.
-  - All other files are this repo's own workflows. They have the same names and contents as the corresponding workflows in other biocommons repos (see `template-py`), so repos can be reconciled file by file.
-  - GitHub requires reusable workflows to live directly in `.github/workflows/`; the `reusable-` prefix keeps them from colliding with callers of the same name. Renamed in 3.0.0; tags `1` and `2` keep the old paths.
+  - `_*.yml` are reusable workflows (`on: workflow_call`) that other biocommons repos call, e.g. `uses: biocommons/.github/.github/workflows/_stale.yml@3`. Pin a major-version tag (`@3`), not `@main`.
+  - All other files are this repo's own workflows. They are copies of the callers in `workflow-templates/`, which is the source of truth for callers in all biocommons repos (including `template-py`), so repos can be reconciled file by file.
+  - GitHub requires reusable workflows to live directly in `.github/workflows/`; the `_` prefix keeps them from colliding with callers of the same name and sorts them first. Renamed in 3.0.0; tags `1` and `2` keep the old paths.
 
 - `docs/` contains templates for `CODE_OF_CONDUCT.md`, etc.
 
@@ -45,10 +45,10 @@ The contents of this repo are used in various ways by GitHub. Here's a summary:
     │   └── project-proposal.yml
     ├── labels.yml
     └── workflows
+        ├── _claude-review.yml
+        ├── _python-ci-cd.yml
+        ├── _stale.yml
+        ├── _stats-dispatch.yml
         ├── labels.yml
-        ├── reusable-claude-review.yml
-        ├── reusable-python-ci-cd.yml
-        ├── reusable-stale.yml
-        ├── reusable-stats-dispatch.yml
         ├── stale.yml
         └── stats-dispatch.yml
