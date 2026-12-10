@@ -11,8 +11,8 @@ jobs:
       - uses: actions/stale@v11
         with:
           exempt-all-milestones: true
-          exempt-issue-labels: bug
-          exempt-pr-labels: bug
+          exempt-issue-labels: type:bug
+          exempt-pr-labels: type:bug
           remove-stale-when-updated: true
 
           days-before-issue-close: 30
