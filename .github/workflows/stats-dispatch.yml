@@ -1,0 +1,28 @@
+# Trigger a biocommons/github-stats collection run by sending repository_dispatch.
+# Watched repos call this on issues, pull_request and push events; see biocommons/github-stats#40.
+# The event type must be github-activity: it is the only type collect-stats.yml accepts.
+# Auth: org GitHub App biocommons-stats-dispatch (installed on github-stats only), via org secrets.
+
+name: 'Dispatch stats refresh'
+on:
+  workflow_call:
+  workflow_dispatch: # manual end-to-end test from this repo
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: token
+        with:
+          client-id: ${{ secrets.STATS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.STATS_APP_PRIVATE_KEY }}
+          owner: biocommons
+          repositories: github-stats
+
+      - name: Send repository_dispatch to github-stats
+        run: gh api repos/biocommons/github-stats/dispatches -f event_type=github-activity
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
