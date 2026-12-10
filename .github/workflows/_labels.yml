@@ -1,0 +1,25 @@
+# Sync labels in the calling repo: org-wide labels (etc/labels.yml in this repo, read
+# from main so label changes apply without a release) plus the caller's .github/labels.yml.
+# Existing labels not in either file are kept. See biocommons/.github#27.
+
+name: 'Sync labels'
+on:
+  workflow_call:
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/labels.yml
+
+      - uses: EndBug/label-sync@v2
+        with:
+          config-file: |
+            https://raw.githubusercontent.com/biocommons/.github/main/etc/labels.yml
+            .github/labels.yml
+          delete-other-labels: false

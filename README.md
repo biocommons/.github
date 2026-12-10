@@ -49,6 +49,7 @@ The contents of this repo are used in various ways by GitHub. Here's a summary:
     ├── labels.yml
     └── workflows
         ├── _claude-review.yml
+        ├── _labels.yml
         ├── _python-ci-cd.yml
         ├── _stale.yml
         ├── _stats-dispatch.yml
