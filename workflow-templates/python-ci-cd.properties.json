@@ -1,0 +1,5 @@
+{
+    "name": "biocommons Python CI/CD",
+    "description": "Lint, test, build, and publish a Python package to PyPI and docs",
+    "iconName": "biocommons"
+}
