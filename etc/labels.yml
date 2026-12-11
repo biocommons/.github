@@ -102,11 +102,17 @@
   description: "Issue was closed automatically due to inactivity"
   aliases: ["stale closed", "stale-closed"]
 
+# --- tool-applied: name fixed by the tool that applies it (no prefix) ---
+# Dependabot adds "dependencies" (plus a per-ecosystem label it manages itself).
+- name: "dependencies"
+  color: "475569"
+  description: "Dependency update (applied by Dependabot)"
+
 # Color notes:
 #   type:*                       #1d4ed8  blue, one flat color, PL=0.304
 #   priority:*                   red ramp, darkest=P0 → lightest=P3, all PL<0.33
 #   good-first-issue/help-wanted #166534  green, one flat color, PL=0.316
-#   meta:*                       #475569  slate, one flat color, PL=0.327
+#   meta:*, dependencies         #475569  slate, one flat color, PL=0.327
 #   area:*                       per-repo concern — not defined here
 #
 # All values verified white-text-safe against GitHub's actual algorithm:
