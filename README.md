@@ -32,6 +32,8 @@ The contents of this repo are used in various ways by GitHub. Here's a summary:
     └── README.md
     workflow-templates/
     ├── biocommons.svg
+    ├── claude-review.properties.json
+    ├── claude-review.yml
     ├── labels.properties.json
     ├── labels.yml
     ├── python-ci-cd.properties.json

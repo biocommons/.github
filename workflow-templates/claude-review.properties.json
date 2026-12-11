@@ -1,0 +1,5 @@
+{
+    "name": "biocommons Claude PR review",
+    "description": "Claude reviews in-org PRs when opened; maintainers comment @claude for fork PRs or re-reviews",
+    "iconName": "biocommons"
+}

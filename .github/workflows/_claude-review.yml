@@ -10,7 +10,7 @@ name: Claude Review
 #   checkout code (restrict_untrusted_prs), so Claude reads the repo's CI results instead.
 #
 # Caller must grant: contents: read, pull-requests: write, issues: write, id-token: write,
-# actions: read (for `gh run view` to read CI logs)
+# actions: read (to read CI runs and logs)
 # and listen to pull_request [opened, ready_for_review] and issue_comment [created].
 
 on:
@@ -51,8 +51,12 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.anthropic-api-key }}
-          # explicit, not the default: deny running checkout code (uv run pytest) for PR authors without write access
+          # same as the action's default; set explicitly so a default change can't
+          # let PR authors without write access run checkout code (uv run pytest)
           restrict_untrusted_prs: "true"
+          # lets Claude read CI runs and logs (the caller must also grant actions: read)
+          additional_permissions: |
+            actions: read
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
@@ -64,8 +68,8 @@ jobs:
             and security issues. Skip style and formatting; linters enforce those.
             Read surrounding code as needed to confirm a problem before reporting it.
             Back findings with evidence: run `uv run pytest` (narrow it with paths or -k).
-            If you can't run it, read the PR's CI results with `gh pr checks` and
-            `gh run view --log-failed`.
+            If you can't run it, read the PR's CI results with the github_ci tools
+            (or `gh pr checks` and `gh run view --log-failed`).
             If you find nothing significant, say so in one short comment.
 
             Use `mcp__github_inline_comment__create_inline_comment` (with `confirmed: true`)
@@ -74,18 +78,22 @@ jobs:
           claude_args: >-
             --model claude-opus-5-5
             --max-turns 30
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr checks:*),Bash(gh run view:*),Bash(uv run pytest:*),Read,Grep,Glob"
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr checks:*),Bash(gh run view:*),mcp__github_ci__get_ci_status,mcp__github_ci__get_workflow_run_details,mcp__github_ci__download_job_log,Bash(uv run pytest:*),Read,Grep,Glob"
 
       - name: On-request review (@claude comment)
         if: github.event_name == 'issue_comment'
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.anthropic-api-key }}
-          # explicit, not the default: deny running checkout code (uv run pytest) for PR authors without write access
+          # same as the action's default; set explicitly so a default change can't
+          # let PR authors without write access run checkout code (uv run pytest)
           restrict_untrusted_prs: "true"
+          # lets Claude read CI runs and logs (the caller must also grant actions: read)
+          additional_permissions: |
+            actions: read
           allow_fork_prs: "true"
           claude_args: >-
             --model claude-opus-5-5
             --max-turns 30
-            --append-system-prompt "To check behavior, run: uv run pytest (narrow it with paths or -k). If that is refused, as for fork PRs, read the CI results with: gh pr checks, and gh run view --log-failed."
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr checks:*),Bash(gh run view:*),Bash(uv run pytest:*),Read,Grep,Glob"
+            --append-system-prompt "To check behavior, run: uv run pytest (narrow it with paths or -k). If that is refused, as for fork PRs, read the CI results with the github_ci tools (or gh pr checks, and gh run view --log-failed)."
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr checks:*),Bash(gh run view:*),mcp__github_ci__get_ci_status,mcp__github_ci__get_workflow_run_details,mcp__github_ci__download_job_log,Bash(uv run pytest:*),Read,Grep,Glob"
