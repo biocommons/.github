@@ -1,5 +1,5 @@
 # Trigger a biocommons/github-stats collection run by sending repository_dispatch.
-# Watched repos call this on issues, pull_request and push events; see biocommons/github-stats#40.
+# Watched repos call this on issues and push events; see biocommons/github-stats#40.
 # The event type must be github-activity: it is the only type collect-stats.yml accepts.
 # Auth: org GitHub App biocommons-stats-dispatch (installed on github-stats only), via org secrets.
 
